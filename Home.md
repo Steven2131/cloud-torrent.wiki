@@ -1,4 +1,5 @@
-# Welcome to the cloud-torrent wiki!
+参考：[Cloud Torrent - 架设远程Torrent（BT种子/磁力链接）客户端](https://onebox.site/archives/268.html)
+# 安装方式一（尝试失败）
 小白一枚，从[cloud-torrent](https://github.com/jpillora/cloud-torrent) fork过来纯粹为了记录自己的学习过程。
 ## 安装
 我用的digital ocean最便宜的vps，用的ubuntu，所以安装很简单，root身份或sudo运行：
@@ -12,14 +13,15 @@
 
 >  Installed at /usr/local/bin/cloud-torrent
 
-## 设置Auto Run on Reboot
+## 设置Auto Run on Reboot（尝试失败）
 1. Create a new service file:
 > vi /usr/lib/systemd/system/cloud-torrent.service
 
 -- INSERT --
 > i
 
-> `[Unit]
+```
+[Unit]
 Description=cloud-torrent
 
 [Service]
@@ -29,9 +31,24 @@ Restart=always
 RestartSec=3
 
 [Install]
-WantedBy=multi-user.target`
+WantedBy=multi-user.target
+```
+> ESC
 
+> :wq ENTER
 
+# 安装方式二（成功）
 
-
+一键安装Docker：
+```
+curl -sSL https://get.docker.com/ | sh
+```
+然后再执行下面命令运行即可：
+```
+docker run --name ct -d -p 8080:63000 \
+  --restart always \
+  -v /root/downloads:/downloads \
+  jpillora/cloud-torrent --port 63000
+```
+浏览器中打开IP OR DOMAIN:8080即可。
 
