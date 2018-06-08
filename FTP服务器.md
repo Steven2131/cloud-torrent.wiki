@@ -85,23 +85,36 @@ chroot_list_file=/etc/vsftpd.chroot_list（可在文件中设置多个账号）
 
 
 
-卸载vsftpd
+# 卸载vsftpd
 
 查看当前服务器中的vsftpd
+
 rpm -qa|grep vsftpd
+
 例如结果为：vsftpd-2.2.2-13.el6_6.1.x86_64
+
 执行卸载
+
 rpm -e vsftpd-2.2.2-13.el6_6.1.x86_64
+
 返回：卸载时自动备份vsftp的用户列表文件
+
 warning: /etc/vsftpd/vsftpd.conf saved as /etc/vsftpd/vsftpd.conf.rpmsave
+
 warning: /etc/vsftpd/user_list saved as /etc/vsftpd/user_list.rpmsave
+
 删除上面的文件
+
 rm -rf /etc/vsftpd
+
 查看vsftpd是否还在开机启动项中
+
 chkconfig --list
+
 查看vsftpd运行状态
+
 service vsftpd status
 
 返回：vsftpd: unrecognized service（无法识别vsftpd，说明卸载了vsftpd了）
 
-附[参考来源](https://blog.csdn.net/w410589502/article/details/51556362)
+# 附[参考来源](https://blog.csdn.net/w410589502/article/details/51556362)
